@@ -9,20 +9,19 @@ export const Pokemon = () => {
   const [search, setSearch] = useState("");
 
   const API = "https://pokeapi.co/api/v2/pokemon?limit=124";
-  // subscribe to thapa technical youtube channel: https://www.youtube.com/thapatechnical
 
   const fetchPokemon = async () => {
     try {
       const res = await fetch(API);
       const data = await res.json();
-      //   console.log(data);
+        console.log(data);
 
       const detailedPokemonData = data.results.map(async (curPokemon) => {
         const res = await fetch(curPokemon.url);
         const data = await res.json();
         return data;
       });
-      //   console.log(detailedPokemonData);
+       console.log(detailedPokemonData);
 
       const detailedResponses = await Promise.all(detailedPokemonData);
       console.log(detailedResponses);
@@ -61,7 +60,6 @@ export const Pokemon = () => {
     );
   }
 
-  // subscribe to thapa technical youtube channel: https://www.youtube.com/thapatechnical
 
   return (
     <>
